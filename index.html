@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Ôn Tập Kiểm Tra Giữa Học Kì 2 - Hóa Học 12</title>
+    <style>
+        body {
+            background-color: #add8e6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .title-1 {
+            text-align: center;
+            background-color: #4CAF50;
+            color: yellow;
+            padding: 15px;
+            border: 4px solid #388E3C;
+            border-radius: 10px;
+            box-shadow: inset 3px 3px 5px rgba(255,255,255,0.6), inset -3px -3px 5px rgba(0,0,0,0.4), 4px 4px 10px rgba(0,0,0,0.3);
+            font-weight: bold;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+        .title-2 {
+            text-align: center;
+            color: blue;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        .chem {
+            white-space: nowrap;
+            letter-spacing: normal;
+            word-spacing: normal;
+            text-indent: 0;
+            text-align: left;
+            font-variant-ligatures: none;
+            display: inline-block;
+        }
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .info-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .info-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .info-group input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .btn-submit {
+            background-color: #dc3545;
+        }
+        .btn-success {
+            background-color: #28a745;
+        }
+        .question-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .options-list li {
+            margin-bottom: 10px;
+        }
+        .options-list label {
+            cursor: pointer;
+            display: inline-block;
+            margin-left: 8px;
+        }
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .tf-table td.tf-text {
+            text-align: left;
+        }
+        .sa-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+        .drag-items-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #eee;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        .drag-item {
+            padding: 8px 15px;
+            background-color: #fff;
+            border: 2px solid #007bff;
+            border-radius: 4px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .drag-item.selected {
+            background-color: #007bff;
+            color: #fff;
+            box-shadow: 0 0 8px rgba(0,123,255,0.6);
+        }
+        .drop-zone {
+            display: inline-block;
+            min-width: 120px;
+            min-height: 30px;
+            border: 2px dashed #666;
+            border-radius: 4px;
+            vertical-align: middle;
+            background-color: #fff;
+            margin: 0 5px;
+            padding: 2px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .drop-zone .drag-item {
+            margin: 0;
+            border: none;
+            background-color: #e2e3e5;
+            color: #383d41;
+            padding: 4px 8px;
+            display: block;
+        }
+        .review-correct {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .review-incorrect {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .correction-box {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 8px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .drop-zone.correct-zone {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .drop-zone.incorrect-zone {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        #resultArea {
+            margin-top: 20px;
+        }
+        .result-info {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .result-table th, .result-table td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+        .result-table th {
+            background-color: #007bff;
+            color: white;
+        }
+        #saveStatus {
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .status-saving { background-color: #fff3cd; color: #856404; }
+        .status-success { background-color: #d4edda; color: #155724; }
+        .status-error { background-color: #f8d7da; color: #721c24; }
+        .nav-controls {
+            margin-top: 20px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title-1">ĐỀ KIỂM TRA CHUYÊN ĐỀ 2 01B5 - LỚP 12A3 - HÓA HỌC 12</div>
+    <div class="title-2">Thầy Lê Nguyễn Cường</div>
+
+    <div id="preQuizArea">
+        <div class="info-section">
+            <div class="info-group">
+                <label for="studentName">Họ và Tên:</label>
+                <input type="text" id="studentName" placeholder="Nhập họ và tên...">
+            </div>
+            <div class="info-group">
+                <label for="studentClass">Lớp:</label>
+                <input type="text" id="studentClass" placeholder="Nhập lớp...">
+            </div>
+        </div>
+        <div id="startBtnContainer"></div>
+    </div>
+
+    <div id="quizArea" style="display: none;">
+        <div id="questionWrapper"></div>
+        <div id="navControls" class="nav-controls"></div>
+    </div>
+
+    <div id="resultArea" style="display: none;">
+        <div id="resultHeader"></div>
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Điểm số</th>
+                    <th>Số câu đúng</th>
+                    <th>Số câu sai</th>
+                    <th>Số câu chưa làm</th>
+                </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+        </table>
+        <div id="saveStatus"></div>
+        <div style="text-align: center; margin-top: 20px; gap: 10px; display: flex; justify-content: center;">
+            <button class="btn btn-success" id="btnReview">Xem lại kết quả</button>
+            <button class="btn" id="btnRetry">Làm lại bài</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvOdDKLVf0w0AHsw8NKn1KWfLDndYBpEWJAW16c5RHFKgtp6klFX9xWDIS5qCw_wpT9Q/exec"; // Placeholder, requires real deployment URL
+
+    const rawQuestions = [
+        // Phần I
+        {
+            type: "MC",
+            content: "Nước sinh hoạt là nước đã qua xử lí để đảm bảo chất lượng, đáp ứng yêu cầu sử dụng cho mục đích nào sau đây?",
+            options: [
+                { id: "A", html: "Ăn uống và vệ sinh của con người." },
+                { id: "B", html: "Duy trì hệ sinh thái thủy sinh." },
+                { id: "C", html: "Sản xuất công nghiệp." },
+                { id: "D", html: "Làm mát máy móc trong nhà máy điện." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Một trong những chỉ tiêu chất lượng của nước sinh hoạt là chỉ tiêu vi sinh vật. Chỉ tiêu này có ý nghĩa gì?",
+            options: [
+                { id: "A", html: "Giới hạn loại và số lượng của một số loại vi sinh vật." },
+                { id: "B", html: "Giới hạn độ đục của nước." },
+                { id: "C", html: "Kiểm soát hàm lượng ion kim loại nặng trong nước." },
+                { id: "D", html: "Quy định mùi vị của nước." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Chỉ tiêu cảm quan của nước sinh hoạt bao gồm các yếu tố nào sau đây?",
+            options: [
+                { id: "A", html: "Giới hạn loại vi sinh vật, độ đục, mùi vị, pH." },
+                { id: "B", html: "Độ đục, màu sắc, mùi vị, pH." },
+                { id: "C", html: "Giới hạn nồng độ ion kim loại nặng, độ đục, độ cứng." },
+                { id: "D", html: "Mùi vị, độ pH, độ dẫn điện, độ kiềm tổng số." }
+            ],
+            dapAnDungGoc: "B"
+        },
+        {
+            type: "MC",
+            content: "Chỉ tiêu vô cơ của nước sinh hoạt nhằm kiểm soát yếu tố nào sau đây?",
+            options: [
+                { id: "A", html: "Giới hạn nồng độ các ion vô cơ." },
+                { id: "B", html: "Giới hạn độ kiềm của nước." },
+                { id: "C", html: "Giới hạn độ đục của nước." },
+                { id: "D", html: "Quy định mùi vị của nước." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Chỉ tiêu hữu cơ của nước sinh hoạt dùng để đánh giá yếu tố nào sau đây?",
+            options: [
+                { id: "A", html: "Độ cứng của nước." },
+                { id: "B", html: "Giới hạn nồng độ các chất hữu cơ." },
+                { id: "C", html: "Hàm lượng ion kim loại nặng." },
+                { id: "D", html: "Khả năng tạo bọt của nước." }
+            ],
+            dapAnDungGoc: "B"
+        },
+        {
+            type: "MC",
+            content: "Xử lí nước là quá trình nhằm mục đích gì?",
+            options: [
+                { id: "A", html: "Làm thay đổi thành phần, tính chất của nước tự nhiên thành nước sạch." },
+                { id: "B", html: "Loại bỏ toàn bộ các chất có trong nước." },
+                { id: "C", html: "Biến nước ngầm thành nước mặt." },
+                { id: "D", html: "Thêm các chất hóa học vào nước để làm tăng độ cứng." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Nguồn nước tự nhiên nào sau đây thường được xử lí để trở thành nước sinh hoạt?",
+            options: [
+                { id: "A", html: "Nước mặt và nước ngầm." },
+                { id: "B", html: "Nước biển và nước cất." },
+                { id: "C", html: "Nước thải công nghiệp và nước mưa." },
+                { id: "D", html: "Nước đóng chai và nước khoáng." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Ví dụ nào sau đây thuộc nhóm nước mặt được dùng để xử lí thành nước sinh hoạt?",
+            options: [
+                { id: "A", html: "Nước sông, nước hồ." },
+                { id: "B", html: "Nước giếng khoan, nước giếng đào." },
+                { id: "C", html: "Nước biển, nước mưa." },
+                { id: "D", html: "Nước đóng chai, nước cất." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Mục đích chính của việc sử dụng vật liệu và hóa chất trong xử lí nước là gì?",
+            options: [
+                { id: "A", html: "Giảm độ đục, khử màu, giảm nồng độ một số ion, xử lí vi sinh vật có hại." },
+                { id: "B", html: "Làm tăng hàm lượng muối khoáng trong nước." },
+                { id: "C", html: "Biến nước ngầm thành nước mưa." },
+                { id: "D", html: "Tăng độ cứng của nước." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Nguyên nhân chính làm cho nước bị đục là gì?",
+            options: [
+                { id: "A", html: "Sự có mặt của các chất rắn lơ lửng có kích thước nhỏ, nhẹ, lắng chậm hoặc lắng không hoàn toàn xuống đáy vật chứa." },
+                { id: "B", html: "Do hàm lượng muối khoáng cao." },
+                { id: "C", html: "Do các vi sinh vật sinh sống trong nước." },
+                { id: "D", html: "Do nước chứa quá nhiều khí hòa tan." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Chất nào sau đây làm cho nước có màu?",
+            options: [
+                { id: "A", html: "Sét, tro, phèn vụn đất, tảo." },
+                { id: "B", html: "Cát, sỏi, than hoạt tính." },
+                { id: "C", html: "<span class=\"chem\">Clorua natri (NaCl)</span>, <span class=\"chem\">sunfat đồng (CuSO<sub>4</sub>)</span>." },
+                { id: "D", html: "Các khí hòa tan trong nước như <span class=\"chem\">CO<sub>2</sub></span>, <span class=\"chem\">O<sub>2</sub></span>." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Ion nào trong nước là nguyên nhân gây nên tính cứng của nước?",
+            options: [
+                { id: "A", html: "<span class=\"chem\">Ca<sup>2+</sup></span> và <span class=\"chem\">Mg<sup>2+</sup></span>." },
+                { id: "B", html: "<span class=\"chem\">Na<sup>+</sup></span> và <span class=\"chem\">K<sup>+</sup></span>." },
+                { id: "C", html: "<span class=\"chem\">Fe<sup>2+</sup></span> và <span class=\"chem\">Fe<sup>3+</sup></span>." },
+                { id: "D", html: "<span class=\"chem\">H<sup>+</sup></span> và <span class=\"chem\">OH<sup>-</sup></span>." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Hiện tượng nước có màu vàng nâu là do sự có mặt của ion nào?",
+            options: [
+                { id: "A", html: "<span class=\"chem\">Fe<sup>2+</sup></span> và <span class=\"chem\">Fe<sup>3+</sup></span>." },
+                { id: "B", html: "<span class=\"chem\">Ca<sup>2+</sup></span> và <span class=\"chem\">Mg<sup>2+</sup></span>." },
+                { id: "C", html: "<span class=\"chem\">Na<sup>+</sup></span> và <span class=\"chem\">K<sup>+</sup></span>." },
+                { id: "D", html: "<span class=\"chem\">Cl<sup>-</sup></span> và <span class=\"chem\">SO<sub>4</sub><sup>2-</sup></span>." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Trong nước, ion nào có ảnh hưởng trực tiếp đến độ pH?",
+            options: [
+                { id: "A", html: "<span class=\"chem\">H<sup>+</sup></span>." },
+                { id: "B", html: "<span class=\"chem\">Ca<sup>2+</sup></span>." },
+                { id: "C", html: "<span class=\"chem\">Fe<sup>3+</sup></span>." },
+                { id: "D", html: "<span class=\"chem\">Na<sup>+</sup></span>." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Tại sao nước cứng cần được xử lí trước khi sử dụng?",
+            options: [
+                { id: "A", html: "Vì nước cứng chứa nhiều ion <span class=\"chem\">Ca<sup>2+</sup></span> và <span class=\"chem\">Mg<sup>2+</sup></span>, có thể gây cản trở quá trình sinh hoạt và sản xuất." },
+                { id: "B", html: "Vì nước cứng có màu vàng do chứa ion <span class=\"chem\">Fe<sup>3+</sup></span>." },
+                { id: "C", html: "Vì nước cứng có chứa nhiều khí hòa tan." },
+                { id: "D", html: "Vì nước cứng làm tăng độ pH của nước." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        {
+            type: "MC",
+            content: "Trong nước có thể chứa vi sinh vật có hại nào sau đây?",
+            options: [
+                { id: "A", html: "Khuẩn Coliform, E. coli." },
+                { id: "B", html: "Virus cúm A, virus HIV." },
+                { id: "C", html: "Ký sinh trùng giun sán." },
+                { id: "D", html: "Vi khuẩn Lactobacillus có lợi." }
+            ],
+            dapAnDungGoc: "A"
+        },
+        // Phần II
+        {
+            type: "TF",
+            content: "Hãy xác định các nhận định sau đây là đúng hay sai về hóa chất và vật liệu sử dụng trong xử lý nước:",
+            items: [
+                { id: "a", html: "Các chất rắn lơ lửng có kích thước nhỏ, nhẹ, lắng chậm hoặc lắng không hoàn toàn xuống đáy vật chứa làm cho nước bị đục.", dapAnDungGoc: "T" },
+                { id: "b", html: "Các chất hữu cơ như sét, tro, phèn vụn đất, tảo làm cho nước có màu.", dapAnDungGoc: "F" },
+                { id: "c", html: "Ion <span class=\"chem\">Fe<sup>2+</sup></span> và <span class=\"chem\">Fe<sup>3+</sup></span> có thể làm nước có màu vàng nâu.", dapAnDungGoc: "T" },
+                { id: "d", html: "Cation <span class=\"chem\">Ca<sup>2+</sup></span> và <span class=\"chem\">Mg<sup>2+</sup></span> ảnh hưởng đến pH của nước.", dapAnDungGoc: "F" }
+            ]
+        },
+        {
+            type: "TF",
+            content: "Hãy xác định các nhận định sau đây là đúng hay sai về các chỉ tiêu chất lượng của nước sinh hoạt:",
+            items: [
+                { id: "a", html: "Nước sinh hoạt phải đáp ứng các chỉ tiêu về vi sinh vật, cảm quan, vô cơ và hữu cơ.", dapAnDungGoc: "T" },
+                { id: "b", html: "Chỉ tiêu cảm quan của nước sinh hoạt bao gồm độ đục, màu sắc, mùi vị, pH.", dapAnDungGoc: "T" },
+                { id: "c", html: "Chỉ tiêu vô cơ của nước sinh hoạt đánh giá mức độ ô nhiễm của nước dựa trên số lượng vi sinh vật có trong nước.", dapAnDungGoc: "F" },
+                { id: "d", html: "Chỉ tiêu hữu cơ trong nước sinh hoạt liên quan đến giới hạn nồng độ các chất hữu cơ có trong nước.", dapAnDungGoc: "T" }
+            ]
+        },
+        // Phần III
+        {
+            type: "SA",
+            content: "Trong phản ứng thủy phân ion nhôm: <span class=\"chem\">Al<sup>3+</sup></span> + <span class=\"chem\">xH<sub>2</sub>O</span> ⇌ <span class=\"chem\">Al(OH)<sub>3</sub></span> + <span class=\"chem\">xH<sup>+</sup></span>. Giá trị của x là bao nhiêu?",
+            dapAnDungGoc: 3
+        },
+        {
+            type: "SA",
+            content: "Trong công thức phèn nhôm – kali: <span class=\"chem\">K<sub>2</sub>SO<sub>4</sub>.Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>.24H<sub>2</sub>O</span>. Số phân tử nước kết tinh là bao nhiêu?",
+            dapAnDungGoc: 24
+        },
+        {
+            type: "SA",
+            content: "Trong quá trình tái sinh than hoạt tính bằng nhiệt, than được gia nhiệt trong khoảng bao nhiêu độ C (giới hạn trên)?",
+            dapAnDungGoc: 400
+        },
+        {
+            type: "SA",
+            content: "Trong phương trình thủy phân ion <span class=\"chem\">Fe<sup>3+</sup></span>: <span class=\"chem\">Fe<sup>3+</sup></span> + <span class=\"chem\">xH<sub>2</sub>O</span> ⇌ <span class=\"chem\">Fe(OH)<sub>3</sub></span> + <span class=\"chem\">xH<sup>+</sup></span>. Giá trị của x là bao nhiêu?",
+            dapAnDungGoc: 3
+        },
+        // Phần IV (2 câu, mỗi câu 2 vị trí kéo thả)
+        {
+            type: "DD",
+            content: "Tái sinh than hoạt tính bằng hơi nước là phương pháp thường được sử dụng trong công nghiệp do dễ thực hiện và (1)<span class=\"drop-zone\" data-zid=\"z1\"></span>.<br><br>Trong tái sinh than hoạt tính bằng hơi nước, hơi nước bão hòa có nhiệt độ khoảng (2)<span class=\"drop-zone\" data-zid=\"z2\"></span> được dùng để loại bỏ tạp chất ra khỏi mao quản.",
+            items: [
+                { id: "i1", html: "hiệu quả cao" },
+                { id: "i2", html: "120 – 160°C" }
+            ],
+            dapAnDungGoc: { z1: "i1", z2: "i2" }
+        },
+        {
+            type: "DD",
+            content: "Các chất rắn lơ lửng có kích thước (3)<span class=\"drop-zone\" data-zid=\"z3\"></span>, lắng chậm hoặc lắng không hoàn toàn xuống đáy làm cho nước bị đục.<br><br>Ion <span class=\"chem\">Fe<sup>2+</sup></span> và <span class=\"chem\">Fe<sup>3+</sup></span> có thể làm nước có màu (4)<span class=\"drop-zone\" data-zid=\"z4\"></span>.",
+            items: [
+                { id: "i3", html: "nhỏ và nhẹ" },
+                { id: "i4", html: "vàng nâu" }
+            ],
+            dapAnDungGoc: { z3: "i3", z4: "i4" }
+        }
+    ];
+
+    let quizState = {
+        questions: [],
+        currentIndex: 0,
+        studentName: "",
+        studentClass: "",
+        answers: {},
+        daGuiDuLieu: false,
+        isReviewMode: false
+    };
+
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function initPreQuiz() {
+        const nameInput = document.getElementById('studentName');
+        const classInput = document.getElementById('studentClass');
+        const startBtnContainer = document.getElementById('startBtnContainer');
+
+        const checkInputs = () => {
+            startBtnContainer.innerHTML = '';
+            if (nameInput.value.trim() !== '' && classInput.value.trim() !== '') {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = 'Làm bài';
+                btn.onclick = startQuiz;
+                startBtnContainer.appendChild(btn);
+            }
+        };
+
+        nameInput.addEventListener('input', checkInputs);
+        classInput.addEventListener('input', checkInputs);
+    }
+
+    function startQuiz() {
+        quizState.studentName = document.getElementById('studentName').value.trim();
+        quizState.studentClass = document.getElementById('studentClass').value.trim();
+        quizState.daGuiDuLieu = false;
+        quizState.answers = {};
+        quizState.isReviewMode = false;
+        
+        let clonedQuestions = JSON.parse(JSON.stringify(rawQuestions));
+        clonedQuestions = shuffle(clonedQuestions);
+        
+        quizState.questions = clonedQuestions.map((q, index) => {
+            let processedQ = { ...q, displayIndex: index + 1 };
+            if (q.type === 'MC') {
+                let opts = q.options.map(o => ({...o}));
+                shuffle(opts);
+                processedQ.displayOptions = opts.map((opt, i) => ({
+                    displayLabel: String.fromCharCode(65 + i),
+                    origKey: opt.id,
+                    html: opt.html
+                }));
+            } else if (q.type === 'TF') {
+                let items = q.items.map(i => ({...i}));
+                shuffle(items);
+                processedQ.displayItems = items.map((item, i) => ({
+                    displayLabel: String.fromCharCode(97 + i),
+                    origKey: item.id,
+                    html: item.html,
+                    dapAnDungGoc: item.dapAnDungGoc
+                }));
+            } else if (q.type === 'DD') {
+                let items = q.items.map(i => ({...i}));
+                shuffle(items);
+                processedQ.displayDragItems = items;
+            }
+            return processedQ;
+        });
+
+        document.getElementById('preQuizArea').style.display = 'none';
+        document.getElementById('resultArea').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'block';
+        quizState.currentIndex = 0;
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const wrapper = document.getElementById('questionWrapper');
+        const navControls = document.getElementById('navControls');
+        wrapper.innerHTML = '';
+        navControls.innerHTML = '';
+
+        if(quizState.isReviewMode) {
+            let fullHtml = '';
+            quizState.questions.forEach((q, idx) => {
+                fullHtml += buildQuestionHTML(q, idx, true);
+            });
+            wrapper.innerHTML = fullHtml;
+            navControls.innerHTML = '';
+            return;
+        }
+
+        const q = quizState.questions[quizState.currentIndex];
+        wrapper.innerHTML = buildQuestionHTML(q, quizState.currentIndex, false);
+        setupQuestionEvents(q, quizState.currentIndex);
+        checkShowNext();
+    }
+
+    function buildQuestionHTML(q, index, isReview) {
+        let html = `<div class="question-container active-q" data-idx="${index}">`;
+        html += `<div class="question-title">Câu ${q.displayIndex}: ${q.type !== 'DD' && q.type !== 'TF' ? q.content : (q.type === 'TF' ? q.content : '')}</div>`;
+
+        let ans = quizState.answers[index] || {};
+
+        if (q.type === 'MC') {
+            html += `<ul class="options-list">`;
+            q.displayOptions.forEach(opt => {
+                const isChecked = ans.selected === opt.origKey ? 'checked' : '';
+                const id = `q${index}_${opt.displayLabel}`;
+                let reviewClass = '';
+                if(isReview) {
+                    if (opt.origKey === q.dapAnDungGoc) reviewClass = 'review-correct';
+                    else if (isChecked) reviewClass = 'review-incorrect';
+                }
+                html += `<li>
+                    <input type="radio" name="mc_${index}" id="${id}" value="${opt.displayLabel}" ${isChecked} ${isReview ? 'disabled' : ''}>
+                    <label for="${id}" class="${reviewClass}">${opt.displayLabel}. ${opt.html}</label>
+                </li>`;
+            });
+            html += `</ul>`;
+            if (isReview && ans.selected !== q.dapAnDungGoc) {
+                const correctOpt = q.displayOptions.find(o => o.origKey === q.dapAnDungGoc);
+                html += `<div class="correction-box">Đáp án đúng: ${correctOpt ? correctOpt.displayLabel : ''}</div>`;
+            }
+        } 
+        else if (q.type === 'TF') {
+            html += `<table class="tf-table">
+                <thead><tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr></thead>
+                <tbody>`;
+            q.displayItems.forEach(item => {
+                const val = ans[item.origKey];
+                const idT = `q${index}_${item.displayLabel}_T`;
+                const idF = `q${index}_${item.displayLabel}_F`;
+                
+                let reviewT = '', reviewF = '';
+                if (isReview) {
+                    if (item.dapAnDungGoc === 'T') { reviewT = 'review-correct'; if(val === 'F') reviewF = 'review-incorrect'; }
+                    if (item.dapAnDungGoc === 'F') { reviewF = 'review-correct'; if(val === 'T') reviewT = 'review-incorrect'; }
+                }
+
+                html += `<tr>
+                    <td class="tf-text">${item.displayLabel}) ${item.html}</td>
+                    <td>
+                        <input type="radio" name="tf_${index}_${item.origKey}" id="${idT}" value="T" ${val === 'T' ? 'checked' : ''} ${isReview ? 'disabled' : ''}>
+                        <label for="${idT}" class="${reviewT}">Đúng</label>
+                    </td>
+                    <td>
+                        <input type="radio" name="tf_${index}_${item.origKey}" id="${idF}" value="F" ${val === 'F' ? 'checked' : ''} ${isReview ? 'disabled' : ''}>
+                        <label for="${idF}" class="${reviewF}">Sai</label>
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+        }
+        else if (q.type === 'SA') {
+            const val = ans.value || '';
+            let reviewClass = '';
+            if (isReview) {
+                const correctVal = parseFloat(String(q.dapAnDungGoc).trim());
+                const userVal = parseFloat(String(val).trim().replace(',', '.'));
+                if (userVal === correctVal) reviewClass = 'review-correct';
+                else reviewClass = 'review-incorrect';
+            }
+            html += `<input type="text" class="sa-input ${reviewClass}" id="sa_${index}" value="${val}" ${isReview ? 'disabled' : ''} placeholder="Nhập số...">`;
+            if (isReview && reviewClass === 'review-incorrect') {
+                html += `<div class="correction-box">Đáp án đúng: ${q.dapAnDungGoc}</div>`;
+            }
+        }
+        else if (q.type === 'DD') {
+            let contentHtml = q.content;
+            let availableItems = [];
+            
+            if (isReview) {
+                q.displayDragItems.forEach(item => {
+                    let zoneId = null;
+                    for(let key in q.dapAnDungGoc) {
+                        if(q.dapAnDungGoc[key] === item.id) zoneId = key;
+                    }
+                    const userDroppedId = ans[zoneId];
+                    let zoneClass = 'drop-zone';
+                    let innerHtml = '';
+                    let correctionHtml = '';
+                    
+                    if (userDroppedId === item.id) {
+                        zoneClass += ' correct-zone';
+                        innerHtml = `<span class="drag-item">${item.html}</span>`;
+                    } else {
+                        zoneClass += ' incorrect-zone';
+                        const droppedItem = q.displayDragItems.find(i => i.id === userDroppedId);
+                        innerHtml = droppedItem ? `<span class="drag-item">${droppedItem.html}</span>` : '';
+                        correctionHtml = `<span class="correction-box">Đúng: ${item.html}</span>`;
+                    }
+                    
+                    contentHtml = contentHtml.replace(
+                        new RegExp(`<span class="drop-zone" data-zid="${zoneId}"></span>`),
+                        `<span class="${zoneClass}">${innerHtml}</span>${correctionHtml}`
+                    );
+                });
+                html += `<div style="line-height: 2;">${contentHtml}</div>`;
+            } else {
+                html += `<div class="drag-items-container" id="dragPool_${index}">`;
+                q.displayDragItems.forEach(item => {
+                    let isPlaced = false;
+                    for (let z in ans) { if(ans[z] === item.id) isPlaced = true; }
+                    if (!isPlaced) {
+                        html += `<span class="drag-item" data-itemid="${item.id}">${item.html}</span>`;
+                    }
+                });
+                html += `</div>`;
+                
+                let workingContent = contentHtml;
+                for (let z in ans) {
+                    if (ans[z]) {
+                        const droppedItem = q.displayDragItems.find(i => i.id === ans[z]);
+                        if (droppedItem) {
+                            workingContent = workingContent.replace(
+                                new RegExp(`<span class="drop-zone" data-zid="${z}"></span>`),
+                                `<span class="drop-zone" data-zid="${z}"><span class="drag-item" data-itemid="${droppedItem.id}">${droppedItem.html}</span></span>`
+                            );
+                        }
+                    }
+                }
+                html += `<div style="line-height: 2;" class="dd-content-area">${workingContent}</div>`;
+            }
+        }
+        html += `</div>`;
+        return html;
+    }
+
+    function setupQuestionEvents(q, index) {
+        const wrapper = document.getElementById('questionWrapper');
+        if (q.type === 'MC') {
+            wrapper.querySelectorAll(`input[name="mc_${index}"]`).forEach(el => {
+                el.addEventListener('change', (e) => {
+                    const selectedLabel = e.target.value;
+                    const opt = q.displayOptions.find(o => o.displayLabel === selectedLabel);
+                    quizState.answers[index] = { selected: opt.origKey };
+                    checkShowNext();
+                });
+            });
+        } else if (q.type === 'TF') {
+            q.displayItems.forEach(item => {
+                wrapper.querySelectorAll(`input[name="tf_${index}_${item.origKey}"]`).forEach(el => {
+                    el.addEventListener('change', (e) => {
+                        if(!quizState.answers[index]) quizState.answers[index] = {};
+                        quizState.answers[index][item.origKey] = e.target.value;
+                        checkShowNext();
+                    });
+                });
+            });
+        } else if (q.type === 'SA') {
+            const input = document.getElementById(`sa_${index}`);
+            input.addEventListener('input', (e) => {
+                quizState.answers[index] = { value: e.target.value };
+                checkShowNext();
+            });
+        } else if (q.type === 'DD') {
+            setupDragAndDrop(index);
+        }
+    }
+
+    // Custom Drag and Drop implementation (Pointer + Tap)
+    let activeDrag = null;
+    let selectedItemTap = null;
+
+    function setupDragAndDrop(index) {
+        const pool = document.getElementById(`dragPool_${index}`);
+        const activeQ = document.querySelector('.active-q');
+        
+        const updateAnswers = () => {
+            if(!quizState.answers[index]) quizState.answers[index] = {};
+            activeQ.querySelectorAll('.drop-zone').forEach(z => {
+                const zid = z.getAttribute('data-zid');
+                const child = z.querySelector('.drag-item');
+                quizState.answers[index][zid] = child ? child.getAttribute('data-itemid') : null;
+            });
+            checkShowNext();
+        };
+
+        const handleItemPointerDown = (e) => {
+            if(!e.target.classList.contains('drag-item')) return;
+            e.preventDefault(); 
+            
+            document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('selected'));
+            e.target.classList.add('selected');
+            selectedItemTap = e.target;
+
+            activeDrag = {
+                el: e.target,
+                clone: e.target.cloneNode(true),
+                moved: false,
+                startX: e.clientX || (e.touches ? e.touches[0].clientX : 0),
+                startY: e.clientY || (e.touches ? e.touches[0].clientY : 0)
+            };
+            
+            activeDrag.clone.style.position = 'fixed';
+            activeDrag.clone.style.pointerEvents = 'none';
+            activeDrag.clone.style.opacity = '0.8';
+            activeDrag.clone.style.zIndex = '9999';
+            activeDrag.clone.style.margin = '0';
+        };
+
+        const handlePointerMove = (e) => {
+            if(!activeDrag) return;
+            const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+            const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+            
+            if(!activeDrag.moved) {
+                const dist = Math.sqrt(Math.pow(clientX - activeDrag.startX, 2) + Math.pow(clientY - activeDrag.startY, 2));
+                if(dist > 5) {
+                    activeDrag.moved = true;
+                    document.body.appendChild(activeDrag.clone);
+                    activeDrag.el.style.opacity = '0.3';
+                }
+            }
+            if(activeDrag.moved) {
+                activeDrag.clone.style.left = (clientX - 20) + 'px';
+                activeDrag.clone.style.top = (clientY - 20) + 'px';
+                if(e.cancelable) e.preventDefault();
+            }
+        };
+
+        const handlePointerUp = (e) => {
+            if(!activeDrag) return;
+            if(activeDrag.moved) {
+                activeDrag.clone.remove();
+                activeDrag.el.style.opacity = '1';
+                
+                const clientX = e.clientX || (e.changedTouches ? e.changedTouches[0].clientX : 0);
+                const clientY = e.clientY || (e.changedTouches ? e.changedTouches[0].clientY : 0);
+                
+                activeDrag.el.style.display = 'none';
+                let dropTarget = document.elementFromPoint(clientX, clientY);
+                activeDrag.el.style.display = '';
+                
+                if(dropTarget) {
+                    if(!dropTarget.classList.contains('drop-zone') && dropTarget.closest('.drop-zone')) {
+                        dropTarget = dropTarget.closest('.drop-zone');
+                    }
+                    if(dropTarget.classList.contains('drop-zone')) {
+                        if(dropTarget.children.length > 0) {
+                            pool.appendChild(dropTarget.firstChild);
+                        }
+                        dropTarget.appendChild(activeDrag.el);
+                        activeDrag.el.classList.remove('selected');
+                        selectedItemTap = null;
+                        updateAnswers();
+                    } else if (dropTarget.closest('.drag-items-container') || dropTarget.id === `dragPool_${index}`) {
+                        pool.appendChild(activeDrag.el);
+                        activeDrag.el.classList.remove('selected');
+                        selectedItemTap = null;
+                        updateAnswers();
+                    }
+                }
+            }
+            activeDrag = null;
+        };
+
+        const handleZoneClick = (e) => {
+            let zone = e.target.classList.contains('drop-zone') ? e.target : e.target.closest('.drop-zone');
+            if(!zone) return;
+            
+            if(selectedItemTap) {
+                if(zone.children.length > 0) {
+                    pool.appendChild(zone.firstChild);
+                }
+                zone.appendChild(selectedItemTap);
+                selectedItemTap.classList.remove('selected');
+                selectedItemTap = null;
+                updateAnswers();
+            } else if(zone.children.length > 0) {
+                pool.appendChild(zone.firstChild);
+                updateAnswers();
+            }
+        };
+
+        const handlePoolClick = (e) => {
+            if(e.target.id === `dragPool_${index}` && selectedItemTap) {
+                pool.appendChild(selectedItemTap);
+                selectedItemTap.classList.remove('selected');
+                selectedItemTap = null;
+                updateAnswers();
+            }
+        };
+
+        activeQ.addEventListener('pointerdown', handleItemPointerDown);
+        document.addEventListener('pointermove', handlePointerMove, {passive: false});
+        document.addEventListener('pointerup', handlePointerUp);
+        activeQ.addEventListener('touchstart', handleItemPointerDown, {passive: false});
+        document.addEventListener('touchmove', handlePointerMove, {passive: false});
+        document.addEventListener('touchend', handlePointerUp);
+        
+        activeQ.querySelectorAll('.drop-zone').forEach(z => z.addEventListener('click', handleZoneClick));
+        pool.addEventListener('click', handlePoolClick);
+    }
+
+    function checkShowNext() {
+        const q = quizState.questions[quizState.currentIndex];
+        const ans = quizState.answers[quizState.currentIndex];
+        let isAnswered = false;
+
+        if (q.type === 'MC' && ans && ans.selected) isAnswered = true;
+        else if (q.type === 'TF' && ans && Object.keys(ans).length === 4) isAnswered = true;
+        else if (q.type === 'SA' && ans && ans.value && ans.value.trim() !== '') isAnswered = true;
+        else if (q.type === 'DD' && ans && Object.keys(q.dapAnDungGoc).every(k => ans[k])) isAnswered = true;
+
+        const navControls = document.getElementById('navControls');
+        navControls.innerHTML = '';
+        if (isAnswered) {
+            if (quizState.currentIndex < quizState.questions.length - 1) {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = 'Câu tiếp theo';
+                btn.onclick = () => { quizState.currentIndex++; renderQuestion(); };
+                navControls.appendChild(btn);
+            } else {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-submit';
+                btn.textContent = 'Nộp bài';
+                btn.id = 'btnSubmitExam';
+                btn.onclick = submitExam;
+                navControls.appendChild(btn);
+            }
+        }
+    }
+
+    async function submitExam() {
+        if (quizState.daGuiDuLieu) return;
+        quizState.daGuiDuLieu = true;
+        
+        const submitBtn = document.getElementById('btnSubmitExam');
+        if (submitBtn) submitBtn.disabled = true;
+
+        window.addEventListener('beforeunload', preventUnload);
+
+        let diem = 0;
+        let soDung = 0;
+        let soChuaLam = 0;
+        const tongSoCau = 24;
+
+        quizState.questions.forEach((q, idx) => {
+            const ans = quizState.answers[idx] || {};
+            if (q.type === 'MC') {
+                if (!ans.selected) soChuaLam++;
+                else if (ans.selected === q.dapAnDungGoc) { soDung++; diem += 0.25; }
+            } else if (q.type === 'TF') {
+                let isFull = true;
+                let isAllCorrect = true;
+                let correctCount = 0;
+                q.displayItems.forEach(item => {
+                    const v = ans[item.origKey];
+                    if (!v) isFull = false;
+                    else if (v === item.dapAnDungGoc) correctCount++;
+                    else isAllCorrect = false;
+                });
+                diem += correctCount * 0.25;
+                if (!isFull) soChuaLam++;
+                else if (isAllCorrect) soDung++;
+            } else if (q.type === 'SA') {
+                if (!ans.value || ans.value.trim() === '') soChuaLam++;
+                else {
+                    const correctVal = parseFloat(String(q.dapAnDungGoc).trim());
+                    const userVal = parseFloat(String(ans.value).trim().replace(',', '.'));
+                    if (userVal === correctVal) { soDung++; diem += 0.5; }
+                }
+            } else if (q.type === 'DD') {
+                let isFull = true;
+                let isAllCorrect = true;
+                let correctCount = 0;
+                for (let k in q.dapAnDungGoc) {
+                    if (!ans[k]) isFull = false;
+                    else if (ans[k] === q.dapAnDungGoc[k]) correctCount++;
+                    else isAllCorrect = false;
+                }
+                diem += correctCount * 0.5;
+                if (!isFull) soChuaLam++;
+                else if (isAllCorrect) soDung++;
+            }
+        });
+
+        const soSai = tongSoCau - soDung - soChuaLam;
+        diem = Math.round(diem * 100) / 100;
+        const thoiGianNopClient = new Date();
+        const formattedTime = ("0" + thoiGianNopClient.getDate()).slice(-2) + "/" + ("0" + (thoiGianNopClient.getMonth() + 1)).slice(-2) + "/" + thoiGianNopClient.getFullYear() + " " + ("0" + thoiGianNopClient.getHours()).slice(-2) + ":" + ("0" + thoiGianNopClient.getMinutes()).slice(-2) + ":" + ("0" + thoiGianNopClient.getSeconds()).slice(-2);
+
+        document.getElementById('quizArea').style.display = 'none';
+        const resultArea = document.getElementById('resultArea');
+        resultArea.style.display = 'block';
+
+        document.getElementById('resultHeader').innerHTML = `
+            <div class="result-info">
+                <strong>Họ và tên:</strong> ${quizState.studentName}<br>
+                <strong>Lớp:</strong> ${quizState.studentClass}<br>
+                <strong>Thời gian nộp bài:</strong> ${formattedTime}
+            </div>
+        `;
+
+        document.getElementById('resultBody').innerHTML = `
+            <tr>
+                <td><strong>${diem}</strong></td>
+                <td>${soDung}</td>
+                <td>${soSai}</td>
+                <td>${soChuaLam}</td>
+            </tr>
+        `;
+
+        const saveStatus = document.getElementById('saveStatus');
+        saveStatus.className = 'status-saving';
+        saveStatus.textContent = 'Đang lưu vào hệ thống...';
+
+        const payload = {
+            hoTen: quizState.studentName,
+            lop: quizState.studentClass,
+            diem: diem,
+            soDung: soDung,
+            soSai: soSai,
+            soChuaLam: soChuaLam,
+            tongSoCau: tongSoCau
+        };
+
+        try {
+            const response = await fetch(APP_SCRIPT_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json();
+            
+            if (data.result === "SUCCESS") {
+                saveStatus.className = 'status-success';
+                saveStatus.textContent = '✅ Đã lưu vào hệ thống';
+                window.removeEventListener('beforeunload', preventUnload);
+            } else if (data.result === "KHONG_TIM_THAY_HOC_SINH") {
+                saveStatus.className = 'status-error';
+                saveStatus.textContent = '❌ Không tìm thấy học sinh trong hệ thống';
+                window.removeEventListener('beforeunload', preventUnload);
+                quizState.daGuiDuLieu = false;
+            } else {
+                throw new Error(data.message || "Unknown error");
+            }
+        } catch (error) {
+            saveStatus.className = 'status-error';
+            saveStatus.textContent = '❌ Lỗi kết nối';
+            quizState.daGuiDuLieu = false;
+            window.removeEventListener('beforeunload', preventUnload);
+            const retryBtn = document.createElement('button');
+            retryBtn.className = 'btn btn-submit';
+            retryBtn.textContent = 'Thử lưu lại';
+            retryBtn.onclick = () => { retryBtn.remove(); submitExam(); };
+            saveStatus.appendChild(document.createElement('br'));
+            saveStatus.appendChild(retryBtn);
+        }
+    }
+
+    function preventUnload(e) {
+        e.preventDefault();
+        e.returnValue = "Đang lưu dữ liệu, vui lòng chờ hoàn tất.";
+        return e.returnValue;
+    }
+
+    document.getElementById('btnReview').addEventListener('click', () => {
+        quizState.isReviewMode = true;
+        document.getElementById('resultArea').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'block';
+        renderQuestion();
+    });
+
+    document.getElementById('btnRetry').addEventListener('click', () => {
+        document.getElementById('studentName').value = '';
+        document.getElementById('studentClass').value = '';
+        document.getElementById('resultArea').style.display = 'none';
+        document.getElementById('quizArea').style.display = 'none';
+        document.getElementById('preQuizArea').style.display = 'block';
+        document.getElementById('startBtnContainer').innerHTML = '';
+    });
+
+    initPreQuiz();
+</script>
+
+</body>
+</html>
